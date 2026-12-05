@@ -29,7 +29,7 @@ return OpenRooms</string>
 -- The same function is also exported as createRoom and joinRoom.
 -- @function openRoom
 -- @tparam string roomName Name of the room to open or join.
--- @tparam[opt] table options Optional fields: relayUrl, slug, and description.
+-- @tparam[opt] table options fields: relayUrl, slug, and description.
 -- @treturn table Room handle with name, ready, closed, selfPeer, and lastError fields; use WaitForWelcome to await readiness.
 
 local HttpService = game:GetService("HttpService")
@@ -191,7 +191,7 @@ function Room:_handleFrame(rawMessage)
 end
 
 --- Waits until the room receives its welcome frame or closes.
--- @tparam[opt] number timeoutSeconds Optional timeout in seconds.
+-- @tparam[opt] number timeoutSeconds Timeout in seconds.
 -- @treturn boolean Whether the room became ready before closing or timing out.
 -- @return A timeout message or connection error when the first return value is false.
 -- @within Room

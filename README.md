@@ -17,8 +17,14 @@ rokit install
 
 
 ## Build
+Unix:
 ```sh
 sh build.sh
+```
+
+Windows:
+```bat
+build.bat
 ```
 
 - `dist/OpenRooms.luau`: bundled script for executors

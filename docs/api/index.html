@@ -1,0 +1,333 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+   "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html>
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8"/>
+<head>
+    <title>OpenRooms API</title>
+    <link rel="stylesheet" href="ldoc.css" type="text/css" />
+</head>
+<body>
+
+<div id="container">
+
+<div id="product">
+	<div id="product_logo"></div>
+	<div id="product_name"><big><b></b></big></div>
+	<div id="product_description"></div>
+</div> <!-- id="product" -->
+
+
+<div id="main">
+
+
+<!-- Menu -->
+
+<div id="navigation">
+<br/>
+<h1>OpenRooms Luau</h1>
+
+
+
+<h2>Contents</h2>
+<ul>
+<li><a href="#Functions">Functions</a></li>
+<li><a href="#Room">Room</a></li>
+</ul>
+
+
+<h2>Modules</h2>
+<ul class="nowrap">
+  <li><strong>OpenRooms</strong></li>
+</ul>
+
+</div>
+
+<div id="content">
+
+<h1>Module <code>OpenRooms</code></h1>
+<p>Client library for opening rooms on an OpenRooms relay.</p>
+<p>
+
+</p>
+
+
+<h2><a href="#Functions">Functions</a></h2>
+<table class="function_list">
+	<tr>
+	<td class="name" nowrap><a href="#openRoom">openRoom (roomName[, options])</a></td>
+	<td class="summary">Opens or joins a room on the configured relay.</td>
+	</tr>
+</table>
+<h2><a href="#Room">Room</a></h2>
+<table class="function_list">
+	<tr>
+	<td class="name" nowrap><a href="#Room:on">Room:on (eventName, callback)</a></td>
+	<td class="summary">Registers a listener for a room event.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#Room:off">Room:off (eventName, callback)</a></td>
+	<td class="summary">Removes a previously registered listener.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#Room:WaitForWelcome">Room:WaitForWelcome ([timeoutSeconds])</a></td>
+	<td class="summary">Waits until the room receives its welcome frame or closes.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#Room:peers">Room:peers ()</a></td>
+	<td class="summary">Returns the known peers sorted by slug.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#Room:peer">Room:peer (slug)</a></td>
+	<td class="summary">Looks up a known peer by slug.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#Room:send">Room:send (data, recipients)</a></td>
+	<td class="summary">Sends a JSON-compatible payload to one or more peers.</td>
+	</tr>
+	<tr>
+	<td class="name" nowrap><a href="#Room:disconnect">Room:disconnect ()</a></td>
+	<td class="summary">Closes the room connection and emits the disconnect event.</td>
+	</tr>
+</table>
+
+<br/>
+<br/>
+
+
+    <h2 class="section-header "><a name="Functions"></a>Functions</h2>
+
+    <dl class="function">
+    <dt>
+    <a name = "openRoom"></a>
+    <strong>openRoom (roomName[, options])</strong>
+    </dt>
+    <dd>
+    Opens or joins a room on the configured relay.
+ Room names are trimmed, lowercased, and limited to letters, numbers, hyphens, and underscores.
+ The same function is also exported as createRoom and joinRoom.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">roomName</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.4">string</a></span>
+         Name of the room to open or join.
+        </li>
+        <li><span class="parameter">options</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.5">table</a></span>
+         fields: relayUrl, slug, and description.
+         (<em>optional</em>)
+        </li>
+    </ul>
+
+    <h3>Returns:</h3>
+    <ol>
+
+           <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.5">table</a></span>
+        Room handle with name, ready, closed, selfPeer, and lastError fields; use WaitForWelcome to await readiness.
+    </ol>
+
+
+
+
+</dd>
+</dl>
+    <h2 class="section-header "><a name="Room"></a>Room</h2>
+
+    <dl class="function">
+    <dt>
+    <a name = "Room:on"></a>
+    <strong>Room:on (eventName, callback)</strong>
+    </dt>
+    <dd>
+    Registers a listener for a room event.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">eventName</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.4">string</a></span>
+         Event name: connect, message, peer:join, peer:update, peer:leave, error, or disconnect.
+        </li>
+        <li><span class="parameter">callback</span>
+            <span class="types"><span class="type">func</span></span>
+         Function called with event data; message events provide id, from, to, and data fields.
+        </li>
+    </ul>
+
+    <h3>Returns:</h3>
+    <ol>
+
+           <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.5">table</a></span>
+        Handle with a Disconnect method used to remove this listener.
+    </ol>
+
+
+
+
+</dd>
+    <dt>
+    <a name = "Room:off"></a>
+    <strong>Room:off (eventName, callback)</strong>
+    </dt>
+    <dd>
+    Removes a previously registered listener.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">eventName</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.4">string</a></span>
+         Event name used when registering the listener.
+        </li>
+        <li><span class="parameter">callback</span>
+            <span class="types"><span class="type">func</span></span>
+         The same callback passed to on.
+        </li>
+    </ul>
+
+    <h3>Returns:</h3>
+    <ol>
+
+           <span class="types"><span class="type">boolean</span></span>
+        Whether the listener was found and removed.
+    </ol>
+
+
+
+
+</dd>
+    <dt>
+    <a name = "Room:WaitForWelcome"></a>
+    <strong>Room:WaitForWelcome ([timeoutSeconds])</strong>
+    </dt>
+    <dd>
+    Waits until the room receives its welcome frame or closes.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">timeoutSeconds</span>
+            <span class="types"><span class="type">number</span></span>
+         Timeout in seconds.
+         (<em>optional</em>)
+        </li>
+    </ul>
+
+    <h3>Returns:</h3>
+    <ol>
+        <li>
+           <span class="types"><span class="type">boolean</span></span>
+        Whether the room became ready before closing or timing out.</li>
+        <li>
+        A timeout message or connection error when the first return value is false.</li>
+    </ol>
+
+
+
+
+</dd>
+    <dt>
+    <a name = "Room:peers"></a>
+    <strong>Room:peers ()</strong>
+    </dt>
+    <dd>
+    Returns the known peers sorted by slug.
+
+
+
+    <h3>Returns:</h3>
+    <ol>
+
+           <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.5">table</a></span>
+        Snapshot of the current peer records, each containing a slug.
+    </ol>
+
+
+
+
+</dd>
+    <dt>
+    <a name = "Room:peer"></a>
+    <strong>Room:peer (slug)</strong>
+    </dt>
+    <dd>
+    Looks up a known peer by slug.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">slug</span>
+            <span class="types"><a class="type" href="https://www.lua.org/manual/5.1/manual.html#5.4">string</a></span>
+         Peer slug to find.
+        </li>
+    </ul>
+
+    <h3>Returns:</h3>
+    <ol>
+
+        The matching peer record, or nil if it is not known.
+    </ol>
+
+
+
+
+</dd>
+    <dt>
+    <a name = "Room:send"></a>
+    <strong>Room:send (data, recipients)</strong>
+    </dt>
+    <dd>
+    Sends a JSON-compatible payload to one or more peers.
+ Messages are broadcast when recipients is omitted.
+
+
+    <h3>Parameters:</h3>
+    <ul>
+        <li><span class="parameter">data</span>
+         JSON-compatible payload to send.
+        </li>
+        <li><span class="parameter">recipients</span>
+         Peer slug or list of peer slugs; omit to broadcast.
+        </li>
+    </ul>
+
+    <h3>Returns:</h3>
+    <ol>
+        <li>
+           <span class="types"><span class="type">boolean</span></span>
+        Whether the message was sent successfully.</li>
+        <li>
+        The message ID on success, or an error message on failure.</li>
+    </ol>
+
+
+
+
+</dd>
+    <dt>
+    <a name = "Room:disconnect"></a>
+    <strong>Room:disconnect ()</strong>
+    </dt>
+    <dd>
+    Closes the room connection and emits the disconnect event.
+
+
+
+
+
+
+
+</dd>
+</dl>
+
+
+</div> <!-- id="content" -->
+</div> <!-- id="main" -->
+<div id="about">
+<i>generated by <a href="http://github.com/lunarmodules/LDoc">LDoc 1.5.0</a></i>
+<i style="float:right;">Last updated 2026-12-05 07:21:23 </i>
+</div> <!-- id="about" -->
+</div> <!-- id="container" -->
+</body>
+</html>

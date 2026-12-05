@@ -1,0 +1,342 @@
+:root {
+    color-scheme: dark;
+    --crust: #181926;
+    --mantle: #1e2030;
+    --base: #24273a;
+    --surface0: #363a4f;
+    --surface1: #494d64;
+    --surface2: #5b6078;
+    --overlay0: #6e738d;
+    --subtext0: #a5adcb;
+    --text: #cad3f5;
+    --blue: #8aadf4;
+    --teal: #8bd5ca;
+    --green: #a6da95;
+    --yellow: #eed49f;
+    --peach: #f5a97f;
+    --red: #ed8796;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 24px;
+    background: var(--base);
+}
+
+body {
+    margin: 0;
+    color: var(--text);
+    background: var(--base);
+    font: 16px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+a:link,
+a:visited {
+    color: var(--blue);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+a:hover,
+a:focus-visible {
+    color: var(--teal);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+#container {
+    max-width: 1500px;
+    margin: 0 auto;
+    background: var(--base);
+}
+
+#product {
+    padding: 22px 32px;
+    text-align: left;
+    background: var(--crust);
+    border-bottom: 1px solid var(--surface0);
+}
+
+#product big {
+    color: var(--text);
+    font-size: 1.35rem;
+}
+
+#main {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    align-items: start;
+    min-height: calc(100vh - 75px);
+    background: var(--base);
+    border: 0;
+}
+
+#navigation {
+    position: sticky;
+    top: 0;
+    float: none;
+    width: auto;
+    max-height: 100vh;
+    overflow: auto;
+    padding: 28px 20px;
+    background: var(--mantle);
+    border-right: 1px solid var(--surface0);
+}
+
+#navigation h1 {
+    margin: 0 0 26px;
+    color: var(--text);
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+
+#navigation h2 {
+    margin: 24px 0 10px;
+    padding: 0 0 8px;
+    color: var(--subtext0);
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--surface0);
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+    text-align: left;
+    text-transform: uppercase;
+}
+
+#navigation ul,
+#navigation ul.nowrap {
+    margin: 0;
+    overflow: visible;
+    white-space: normal;
+    font-size: 0.9rem;
+}
+
+#navigation li {
+    margin: 6px 0;
+    text-indent: 0;
+}
+
+#navigation strong {
+    color: var(--green);
+}
+
+#content {
+    width: auto;
+    min-width: 0;
+    max-width: 1000px;
+    margin: 0;
+    padding: 42px 52px 72px;
+    background: var(--base);
+    border: 0;
+}
+
+#content h1 {
+    margin: 0 0 18px;
+    color: var(--text);
+    font-size: 2rem;
+    line-height: 1.25;
+}
+
+#content h2 {
+    margin: 38px 0 16px;
+    color: var(--blue);
+    font-size: 1.35rem;
+}
+
+#content h3 {
+    margin: 24px 0 10px;
+    color: var(--teal);
+    font-size: 1rem;
+}
+
+p,
+ul,
+ol {
+    margin: 12px 0 0;
+}
+
+li {
+    margin: 5px 0;
+}
+
+code,
+tt,
+span.parameter,
+p.name {
+    color: var(--peach);
+    font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+code {
+    padding: 0.12em 0.35em;
+    background: var(--surface0);
+    border-radius: 4px;
+    font-size: 0.92em;
+}
+
+pre {
+    overflow: auto;
+    margin: 16px 0;
+    padding: 16px 18px;
+    color: var(--text);
+    background: var(--mantle);
+    border: 1px solid var(--surface0);
+    border-radius: 6px;
+    font: 0.9rem/1.6 "SFMono-Regular", Consolas, "Liberation Mono", monospace;
+}
+
+pre code {
+    padding: 0;
+    background: transparent;
+}
+
+span.types {
+    color: var(--yellow);
+}
+
+.type {
+    color: var(--yellow);
+    font-style: normal;
+    font-weight: 650;
+}
+
+table.function_list,
+table.module_list {
+    width: 100%;
+    border: 1px solid var(--surface0);
+    border-collapse: collapse;
+}
+
+table.function_list td,
+table.module_list td {
+    padding: 10px 12px;
+    border: 1px solid var(--surface0);
+}
+
+table.function_list td.name,
+table.module_list td.name {
+    min-width: 190px;
+    background: var(--mantle);
+}
+
+table.function_list td.summary,
+table.module_list td.summary {
+    width: 100%;
+    color: var(--subtext0);
+}
+
+dl.function dt,
+dl.table dt {
+    padding-top: 18px;
+    border-top: 1px solid var(--surface0);
+}
+
+dl.function dd,
+dl.table dd {
+    margin: 12px 0 24px 18px;
+    padding-bottom: 8px;
+}
+
+dl.function h3,
+dl.table h3 {
+    font-size: 0.95rem;
+}
+
+hr {
+    height: 1px;
+    color: var(--surface1);
+    background: var(--surface1);
+    border: 0;
+}
+
+blockquote {
+    margin-left: 1.5rem;
+    padding-left: 1rem;
+    color: var(--subtext0);
+    border-left: 3px solid var(--surface2);
+}
+
+#about {
+    clear: both;
+    padding: 18px 24px;
+    color: var(--subtext0);
+    background: var(--crust);
+    border-top: 1px solid var(--surface0);
+}
+
+pre .comment { color: var(--green); }
+pre .constant { color: var(--peach); }
+pre .escape { color: var(--peach); }
+pre .keyword { color: var(--red); font-weight: 700; }
+pre .library { color: var(--teal); }
+pre .marker { color: var(--crust); background: var(--yellow); }
+pre .string { color: var(--green); }
+pre .number { color: var(--peach); }
+pre .function-name { color: var(--blue); }
+pre .operator { color: var(--lavender, #b7bdf8); }
+pre .global,
+pre .user-keyword { color: var(--mauve, #c6a0f6); }
+pre .url { color: var(--blue); text-decoration: underline; }
+
+@media (max-width: 760px) {
+    #main {
+        display: block;
+    }
+
+    #navigation {
+        position: static;
+        max-height: none;
+        padding: 20px 22px;
+        border-right: 0;
+        border-bottom: 1px solid var(--surface0);
+    }
+
+    #navigation h1 {
+        margin-bottom: 12px;
+    }
+
+    #navigation h2 {
+        margin-top: 16px;
+    }
+
+    #content {
+        padding: 30px 22px 52px;
+    }
+
+    #content h1 {
+        font-size: 1.65rem;
+        overflow-wrap: anywhere;
+    }
+
+    table.function_list td.name,
+    table.module_list td.name {
+        min-width: 0;
+    }
+
+    table.function_list {
+        table-layout: fixed;
+    }
+
+    table.function_list td {
+        overflow-wrap: anywhere;
+    }
+
+    table.function_list td.name {
+        width: 52%;
+        white-space: normal;
+    }
+
+    table.function_list td.summary {
+        width: 48%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+}

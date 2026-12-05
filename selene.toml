@@ -1,0 +1,2 @@
+std = "luau+roblox"
+exclude = ["luau/*", "dist/*", "*.d.lua", "*.d.luau"]

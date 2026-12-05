@@ -1,0 +1,12 @@
+{
+  "name": "openrooms",
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "OpenRooms": {
+        "$path": "src"
+      }
+    }
+  }
+}

@@ -52,4 +52,4 @@ local room = OpenRooms.joinRoom("demo")
 
 ## Usage
 
-Check `docs/example.luau` for example code or clone the repo and open `docs/api/index.html` in a browser
+Check [`docs/example.luau`](https://github.com/geringverdien/OpenRooms-luau/blob/main/docs/example.luau) for example code or clone the repo and open `docs/api/index.html` in a browser

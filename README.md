@@ -35,12 +35,15 @@ local OpenRooms = require(game:GetService("ReplicatedStorage").OpenRooms)
 local room = OpenRooms.joinRoom("demo")
 ```
 
-The `WebStreamClient` transport fallback is only intended for Studio testing.
-Outside Studio, the library expects the runtime to provide a global `WebSocket`
-object with `connect`, `OnMessage`, `OnClose`, `Send`, and `Close`.
+## Executors
 
-## Standalone bundle
+Use the `dist/OpenRooms.luau` bundled script as a module via loadstring:
 
-The bundled `dist/OpenRooms.luau` returns the same OpenRooms table and includes
-the transport adapter. In runtimes that provide a native global `WebSocket`, the
-adapter uses it; in Studio it falls back to `HttpService:CreateWebStreamClient`.
+```luau
+local OpenRooms = loadstring(game:HttpGet("https://raw.githubusercontent.com/geringverdien/OpenRooms-luau/refs/heads/main/dist/OpenRooms.luau"))()
+local room = OpenRooms.joinRoom("demo")
+```
+
+## Usage
+
+Check `docs/example.luau` for example code or clone the repo and open `docs/api/index.html` in a browser

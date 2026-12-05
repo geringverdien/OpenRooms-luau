@@ -1,4 +1,4 @@
-local OpenRooms = require(script.Parent.OpenRooms) -- loadstring(game:HttpGet("PLACEHOLDER"))()
+local OpenRooms = require(script.Parent.OpenRooms) -- loadstring(game:HttpGet("https://raw.githubusercontent.com/geringverdien/OpenRooms-luau/refs/heads/main/dist/OpenRooms.luau"))()
 
 local room = OpenRooms.joinRoom("demo", {
     slug = "luau-client",

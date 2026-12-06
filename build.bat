@@ -22,7 +22,15 @@ if errorlevel 1 (
     exit /b 1
 )
 
+echo Building API documentation...
+ldoc .
+if errorlevel 1 (
+    echo LDoc documentation build failed.
+    exit /b 1
+)
+
 echo.
 echo Standalone library: %CD%\dist\OpenRooms.luau
 echo Place file:         %CD%\dist\OpenRooms.rbxlx
+echo API documentation:  %CD%\docs\api\index.html
 exit /b 0

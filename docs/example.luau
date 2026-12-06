@@ -5,7 +5,7 @@ local room = OpenRooms.joinRoom("demo", {
     description = "Roblox Luau client",
 })
 
-room:on("message", function(message)
+room:on("message", function(message) -- NOTE: this also fires for the client's own messages, slugs should be checked if this is undesired
     print("Message from", message.from, message.data)
 end)
 

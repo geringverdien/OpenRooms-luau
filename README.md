@@ -1,6 +1,6 @@
 # OpenRooms Luau
 
-A luau implementation for the [OpenRooms service](https://open-rooms.dev/docs)
+A luau implementation for the [OpenRooms service](https://open-rooms.dev)
 
 ## Requirements
 If testing in Studio:
@@ -53,3 +53,6 @@ local room = OpenRooms.joinRoom("demo")
 ## Usage
 
 Check [`docs/example.luau`](https://github.com/geringverdien/OpenRooms-luau/blob/main/docs/example.luau) for example code or clone the repo and open `docs/api/index.html` in a browser
+
+> [!TIP]
+> To see request limits, exact protocol behavior, etc. please check the [official OpenRooms docs](https://open-rooms.dev/docs). Note that features like Actions, encryption, locking and Media are not currently implemented in this library.
